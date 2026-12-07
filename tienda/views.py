@@ -5,7 +5,7 @@ from .models import Categoria, Producto, Cliente
 from .forms import CategoriaForm, ProductoForm, ClienteForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Sum
-# ---------- INICIO ----------
+#  INICIO
 def inicio(request):
     productos = Producto.objects.filter(activo=True)
     categorias = Categoria.objects.all()
@@ -19,7 +19,7 @@ def inicio(request):
 
 
 
-# ---------- CATEGORÍAS (CRUD) ----------
+# CATEGORÍAS 
 def lista_categorias(request):
     categorias = Categoria.objects.all()
     return render(request, 'tienda/categorias/lista.html', {'categorias': categorias})
@@ -69,7 +69,8 @@ def eliminar_categoria(request, pk):
         return redirect('lista_categorias')
     return render(request, 'tienda/categorias/eliminar.html', {'categoria': categoria})
 
-# ---------- PRODUCTOS (CRUD) ----------
+
+#PRODUCTOS 
 def lista_productos(request):
     productos = Producto.objects.all()
     return render(request, 'tienda/productos/lista.html', {'productos': productos})
@@ -108,7 +109,7 @@ def eliminar_producto(request, pk):
         return redirect('lista_productos')
     return render(request, 'tienda/productos/eliminar.html', {'producto': producto})
 
-# ---------- CLIENTES (CRUD) ----------
+# CLIENTES (CRUD)
 @login_required
 def lista_clientes(request):
     clientes = Cliente.objects.all()
@@ -158,15 +159,12 @@ def dashboard(request):
     productos_activos = Producto.objects.filter(activo=True).count()
     productos_sin_stock = Producto.objects.filter(stock=0).count()
 
-    # Valor total del inventario
     valor_inventario = Producto.objects.aggregate(
         total=Sum('precio')
     )['total'] or 0
 
-    # Últimos 5 productos creados
     ultimos_productos = Producto.objects.order_by('-id')[:5]
 
-    # Productos por categoría
     por_categoria = (
         Categoria.objects
         .annotate(num_productos=Count('producto'))

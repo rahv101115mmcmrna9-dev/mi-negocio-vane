@@ -10,9 +10,6 @@ class CategoriaForm(forms.ModelForm):
             'descripcion': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Descripción (opcional)'}),
         }
 
-
-
-
 class ProductoForm(forms.ModelForm):
     class Meta:
         model = Producto
